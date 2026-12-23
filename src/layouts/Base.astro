@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Menu from '../components/Menu.astro';
+import Jukebox from '../components/Jukebox.astro';
 import Footer from '../components/Footer.astro';
 import { nav, site } from '../data/site';
 interface Props { title: string; description: string; home?: boolean; fonts?: string[]; noindex?: boolean; stock?: string }
@@ -43,6 +44,7 @@ const here =Astro.url.pathname.replace(/\/$/, '') || '/';
   <main id="main"><slot /></main>
   <Footer full={home} />
   <Menu />
+  <Jukebox />
   <script>import '../scripts/site.ts';</script>
 </body>
 </html>

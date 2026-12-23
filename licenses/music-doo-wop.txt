@@ -1,0 +1,4 @@
+public/audio/doo-wop.mp3
+Source file: nickpanek-nursing-home-50s-style-doo-wop-instrumental-346211.mp3 (supplied by VRYKS)
+Artist, from the file name: nickpanek
+Changed here: re-encoded to 96 kbps and made 7 dB quieter.
