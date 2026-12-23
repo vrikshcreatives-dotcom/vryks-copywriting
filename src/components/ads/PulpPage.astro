@@ -1,0 +1,155 @@
+---
+/* The back page of a 1950s pulp magazine: two columns of mail-order advertisements, one ink on cheap paper. */
+import Photo from '../Photo.astro';
+import Folio from '../Folio.astro';
+interface Props { page: string }
+const { page } = Astro.props;
+---
+<section class="stock pulp sec" id="mail-order" aria-labelledby="pulp-h">
+  <div class="wrap">
+    <Folio page={page} desk="Mail Order" />
+    <h2 id="pulp-h" class="sr">Mail-order advertisements</h2>
+    <div class="cols2">
+      <div class="col">
+        <article class="ad finger">
+          <h3><span>"Put your finger"</span> <small>on</small> any copy trouble</h3>
+          <p class="jiffy">In a jiffy!</p>
+          <Photo name="ad-finger" class="pic" sizes="260px" ink={false} />
+          <p class="lead">Handy session helps you find what's wrong, <b>fast.</b></p>
+          <p>Don't waste time tinkering with buttons. A VRYKS director finds the knock: buried points, slow openings, loose adjectives, overheated claims, headlines that crank but won't turn over. Bring the page. Valuable for beginners and experienced founders.</p>
+          <a href="/start">Try it for 45 minutes</a>
+        </article>
+
+        <article class="ad rooms">
+          <h3><b>One page</b> builds 4 rooms <i>&amp; a door!</i></h3>
+          <p class="sub">Why pay rent on empty words?</p>
+          <p>With one plain idea and a free afternoon you can plan this beautiful landing page yourself. Promise in the front room. Proof next door. Answers in the kitchen. One button, on the way out. <a href="/what-we-write">Have it built for you</a></p>
+        </article>
+
+        <article class="ad waste">
+          <h3>Adjectives waste money</h3>
+          <p class="q">Do you like to describe?</p>
+          <p>Type any sentence into our free checker and find out how many of the 34 banned words you own. <a href="/#banned">Take the free word test</a></p>
+        </article>
+
+        <article class="ad hard">
+          <div class="top"><Photo name="ad-worried" class="pic" sizes="240px" ink={false} /><h3>Homepage hard to start?</h3></div>
+          <div class="mid">
+            <p class="easy">Get <b>easy starting</b>… smoother reading… save paragraphs! with the sensational new <b class="logo">Openo-matic</b> <b>first line</b></p>
+            <Photo name="ad-delighted" class="pic" sizes="260px" ink={false} />
+          </div>
+          <p>Positive, dependable first line gives quick, easy starts in any market. No stalling. No flooding the visitor with history. Fits any homepage equipped with a point.</p>
+          <div class="clip">
+            <p><i></i>Please read my homepage and tell me, in writing, what you'd change first</p>
+            <p><i></i>I enclose one (1) About page. Be gentle</p>
+            <p><i></i>I will keep "Welcome to our website" and accept the consequences</p>
+            <a class="btn" href="/start#audit">Send for the free Brand Audit</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="col">
+        <article class="ad elec">
+          <Photo name="ad-typewriter" class="pic" sizes="260px" ink={false} />
+          <h3>Electrify your About page</h3>
+          <p>Comes complete with one founder, one reason and one plain verb. Easy to install. Runs on ordinary household words. Removes "Founded in" from the first paragraph without tools. State pronoun when ordering.</p>
+        </article>
+
+        <article class="ad watch">
+          <Photo name="ad-watch" class="pic" sizes="200px" ink={false} />
+          <div><h3><i>Brand new!</i> 3 seconds!</h3><p class="sub">The time a hook has to work</p>
+          <ul><li>Shock-resistant</li><li>Sweeping first line</li><li>No jewels, one point</li><li>Tells you when to stop</li></ul></div>
+        </article>
+
+        <article class="ad jet">
+          <h3>Build your own <i>jet headline!</i></h3>
+          <Photo name="ad-jetbike" class="pic" sizes="300px" ink={false} />
+          <p><b>1.</b> Take an ordinary headline. <b>2.</b> Remove everything that isn't the engine. <b>3.</b> Stand well back. Works on any sentence with wheels. <b>Send no money.</b> Plans are printed above.</p>
+        </article>
+
+        <article class="ad next"><p>Coming next month</p><h3>How to make your own lie detector</h3><p class="t">(Read your About page aloud to a friend.)</p></article>
+
+        <article class="ad thaw">
+          <Photo name="ad-gadget" class="pic" sizes="220px" ink={false} />
+          <div><h3>Amazing invention thaws cold emails</h3><p class="auto">Automatically!</p>
+          <p>The secret is on the dial: one idea, one reader, one ask. Turn to "you" and leave it there. No more "I hope this finds you well".</p></div>
+        </article>
+
+        <article class="ad tiny">
+          <h3>The Tiny Tagline</h3><p class="sub">World's smallest full-size idea</p>
+          <Photo name="ad-car" class="pic" sizes="320px" ink={false} />
+          <p><b>Just out!</b> Seats two: you and the reader. Turns on a full stop. Parks anywhere: shopfront, van, business card. <a href="/what-we-write">See the full range</a></p>
+        </article>
+      </div>
+    </div>
+    <p class="fine"><span>Pages, not products. Nothing here ships by post.</span></p>
+  </div>
+</section>
+<style>
+  .pulp{--paper:#ecd3a2;--ink:#1b140c}
+  .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,2.4vw,40px);max-width:1180px;margin-inline:auto;position:relative}
+  .cols2::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px solid}
+  .col{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+  .ad{position:relative;border-bottom:3px solid;padding-bottom:16px}
+  .col .ad:last-child{border-bottom:0}
+  .ad p{font-size:16px;line-height:1.32}
+  .ad a:not(.btn){font:700 15px/1.2 var(--grotesk)}
+  .ad :global(.pic){background:none}
+  .ad :global(.pic img){object-fit:contain;object-position:50% 50%!important}
+  .ad h3{text-wrap:balance}
+  .sub{font:700 15px/1.2 var(--grotesk)!important;text-transform:uppercase;letter-spacing:.04em}
+
+  .finger::after{content:"";display:block;clear:both}
+  .finger h3{font:400 clamp(38px,4.3vw,62px)/1 var(--tabloid);text-align:center;letter-spacing:.005em}
+  .finger h3 span{display:block}.finger h3 small{font-size:.42em;vertical-align:.35em}
+  .finger :global(.pic){float:right;width:48%;aspect-ratio:784/731;margin:0 0 8px 14px}
+  .jiffy{background:var(--ink);color:var(--paper);font:400 clamp(30px,3vw,42px)/1 var(--brush)!important;padding:6px 16px 4px;width:fit-content;rotate:-4deg;margin:14px 0 18px}
+  .lead{font:700 19px/1.15 var(--grotesk)!important;margin-bottom:8px}
+  .finger a{display:inline-block;border:3px solid;border-radius:50%/46%;padding:16px 24px!important;margin-top:12px;font:400 22px/1 var(--tabloid)!important;text-transform:uppercase;text-decoration:none;background:#f7e8c6}
+  .finger a:hover{background:var(--ink);color:var(--paper)}
+
+  .rooms h3{background:var(--ink);color:var(--paper);font:400 clamp(28px,2.9vw,42px)/.98 var(--gothic);text-transform:uppercase;padding:10px 14px 8px;text-align:center}.rooms h3 b{font:400 1em/1 var(--tabloid)}.rooms h3 i{font:400 1.05em/.8 var(--brush);text-transform:none}
+  .rooms .sub{margin:10px 0 6px}
+  .waste{border:3px solid!important;padding:12px 14px 14px;text-align:center}
+  .waste h3{font:400 clamp(30px,3.1vw,45px)/.95 var(--gothic);text-transform:uppercase}
+  .waste .q{font:700 15px/1.6 var(--grotesk);text-transform:uppercase;letter-spacing:.08em}
+
+  .hard{border:4px solid!important;padding:0 0 16px;margin-bottom:0}
+  .hard .top{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:38% 1fr;gap:12px;align-items:center;padding:14px 14px 22px}
+  .hard .top :global(.pic){filter:drop-shadow(0 0 0 #fff);background:var(--paper);border-radius:50%;aspect-ratio:1;padding:9% 9% 0}
+  .hard h3{font:400 clamp(40px,4.7vw,70px)/.9 var(--tabloid);text-transform:uppercase}
+  .hard .mid{display:grid;grid-template-columns:1.25fr 1fr;align-items:end;gap:8px;padding:0 14px;margin-top:-10px}
+  .easy{background:#f7e8c6;border:3px solid;padding:14px;rotate:-3deg;font:700 clamp(17px,1.5vw,21px)/1.15 var(--grotesk)!important}
+  .easy b{text-transform:uppercase}.easy .logo{display:block;font:400 clamp(38px,4vw,58px)/.95 var(--brush);text-transform:none;margin:6px 0 2px}
+  .hard>p{padding:14px 14px 0}
+  .clip{border-top:3px dashed;margin:16px 0 0;padding:14px 14px 0;display:grid;gap:9px}
+  .clip p{display:grid;grid-template-columns:20px 1fr;gap:9px;align-items:start}
+  .clip i{width:17px;height:17px;border:2px solid;margin-top:2px}
+  .clip .btn{justify-self:start;margin-top:4px}
+
+  .elec::after{content:"";display:block;clear:both}
+  .elec :global(.pic){float:right;width:46%;aspect-ratio:777/564;margin:0 0 6px 12px}
+  .elec h3{font:400 clamp(32px,3.2vw,46px)/.92 var(--gothic);text-transform:uppercase;margin-bottom:10px}
+  .watch{display:grid;grid-template-columns:32% 1fr;gap:16px;align-items:center}
+  .watch :global(.pic){aspect-ratio:469/708;max-height:230px}
+  .watch h3{font:400 clamp(38px,4vw,58px)/.9 var(--tabloid);text-transform:uppercase}
+  .watch h3 i{display:block;font:400 .62em/1 var(--brush);text-transform:none;rotate:-5deg;transform-origin:0 100%;margin-bottom:4px}
+  .watch .sub{margin-top:8px}.watch ul{margin-top:8px;font:600 15px/1.45 var(--grotesk)}.watch li::before{content:"●";font-size:.7em;margin-right:8px;vertical-align:.12em}
+  .jet h3{font:400 clamp(29px,2.9vw,42px)/.95 var(--gothic);text-transform:uppercase}
+  .jet h3 i{font:400 1.05em/.95 var(--tabloid);display:inline-block;transform:skewX(-10deg)}
+  .jet::after{content:"";display:block;clear:both}
+  .jet :global(.pic){float:left;width:46%;aspect-ratio:853/621;margin:8px 14px 0 0}
+  .jet p{margin-top:10px}
+  .next{text-align:center}
+  .next p{font:500 17px/1.3 var(--grotesk)}.next h3{font:400 clamp(26px,2.5vw,36px)/1.05 var(--didone)}
+  .thaw{display:grid;grid-template-columns:34% 1fr;gap:14px;align-items:end;background:var(--ink);color:var(--paper);padding:14px!important;border:0!important}
+  .thaw{align-items:center!important}.thaw :global(.pic){aspect-ratio:1;background:var(--ink);background:#ecd3a2;border-radius:50%;padding:13%}
+  .thaw h3{font:400 clamp(28px,2.8vw,40px)/.95 var(--gothic);text-transform:uppercase}
+  .auto{font:400 clamp(28px,2.7vw,38px)/1 var(--brush)!important;margin:4px 0 8px}
+  .tiny h3{font:400 clamp(38px,4vw,58px)/.9 var(--wood);text-transform:uppercase;letter-spacing:-.02em}
+  .tiny .sub{margin-top:6px}
+  .tiny :global(.pic){width:min(78%,360px);margin:4px 0 8px auto;aspect-ratio:752/574}
+  .fine{text-align:center;max-width:1180px;margin:18px auto 0;font-style:italic;font-size:15px}
+  @media(max-width:620px){.hard h3{font-size:8.6vw}.easy .logo{font-size:8.6vw}}
+  @media(max-width:760px){.cols2{grid-template-columns:minmax(0,1fr);gap:16px}.cols2::before{display:none}.col:first-child .ad:last-child{border-bottom:4px solid!important}}
+</style>

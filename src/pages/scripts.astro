@@ -1,5 +1,6 @@
 ---
 import Listings from '../components/ed/Listings.astro';
+import Hookmaster from '../components/ads/Hookmaster.astro';
 import ReadAloud from '../components/ed/ReadAloud.astro';
 import '../styles/inner.css';
 import Base from '../layouts/Base.astro';
@@ -63,6 +64,8 @@ import EasternEdition from '../components/EasternEdition.astro';
     </div>
     <dl>{rules.slice(1).map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
   </div></section>
+
+  <Hookmaster />
 
   <ReadAloud />
 

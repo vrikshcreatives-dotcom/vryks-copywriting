@@ -1,0 +1,67 @@
+---
+/* Full-page colour advertisement, 1950s magazine style. The picture's own yellow carries on across the page. */
+import Photo from '../Photo.astro';
+const three = [['ad-lady', 'Say no jargon!'], ['ad-worried', 'Hear no jargon!'], ['ad-delighted', 'Buy no jargon!']];
+---
+<section class="stock s-beige hd" aria-labelledby="hd-h">
+  <div class="wrap">
+    <p class="adv">Advertisement</p>
+    <article class="page">
+      <Photo name="ad-heavyduty" class="lady" alt="Painted 1950s advertisement: a smiling woman balances a blue typewriter on one hand" sizes="(max-width:860px) 100vw, 52vw" ink={false} pos="0 0" q={70} />
+      <div class="say">
+        <h2 id="hd-h"><span>World's</span> <span>lightest-weight</span> <span>heavy-duty</span> <span>sentence!</span></h2>
+        <div class="offer">
+          <p class="its">It's the new VRYKS sentence… and it's only</p>
+          <p class="n"><b>4</b><span>words</span></p>
+          <p class="little">as little as one breath per reading</p>
+          <p class="body">So powerful it lifts out padding, jargon and deep-down adjectives with ease, yet you can say it with one hand full! No attachments. No synergy. Like magic, one line does the work of a whole page.</p>
+        </div>
+        <div class="demo">
+          <h3>Sold only on demonstration by your friendly VRYKS director</h3>
+          <p>Bring your heaviest page. We'll read it first, then show you in 45 minutes what we'd lift out.</p>
+          <a class="btn" href="/start">Book a demonstration</a>
+        </div>
+        <div class="card">
+          <ul>{three.map(([p, t]) => <li><Photo name={p} class="face" sizes="140px" ink={false} pos="50% 0" /><span>{t}</span></li>)}</ul>
+          <p class="only"><small>only the</small> Vryks line</p>
+          <p class="foot">has the automatic self-emptying adjective bag</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<style>
+  .hd{--y:#ffe122;--r:#d5301c;padding-block:clamp(20px,3vw,44px) var(--sec)}
+  .adv{font:600 13px/1 var(--grotesk);text-transform:uppercase;letter-spacing:.22em;text-align:center;margin-bottom:12px}
+  .page{position:relative;background:var(--y);display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);overflow:hidden;box-shadow:0 1px 0 #0003,0 14px 34px -18px #0008;color:#15130f}
+  .page::after{content:"";position:absolute;inset:0;background:url(/grain.png);background-size:160px;mix-blend-mode:multiply;opacity:.5;pointer-events:none}
+  .page :global(.lady){background:none;align-self:end;aspect-ratio:1760/2336}
+  .say{padding:clamp(24px,3.4vw,56px) clamp(20px,3vw,48px) clamp(24px,3vw,44px) 0;display:grid;gap:clamp(18px,2vw,30px);align-content:space-between;position:relative;z-index:1}
+  h2{font:400 clamp(48px,7.7vw,122px)/.84 var(--brush);color:var(--r);rotate:-7deg;margin:clamp(10px,2vw,34px) 0 clamp(8px,1vw,18px) clamp(-380px,-24vw,-160px)}
+  h2 span{display:block;white-space:nowrap}
+  h2 span:nth-child(2){margin-left:.5em}h2 span:nth-child(3){margin-left:1.5em}h2 span:nth-child(4){margin-left:2.2em}
+  .offer{text-align:center}
+  .its,.little{font:700 clamp(18px,1.6vw,25px)/1.25 var(--grotesk)}
+  .n{display:flex;justify-content:center;align-items:flex-start;gap:.08em;color:var(--r);font:400 clamp(110px,11vw,180px)/.8 var(--didone);font-variant-numeric:lining-nums;margin:.1em 0 .14em}
+  .n b{font-weight:400}.n span{font-size:.36em;line-height:1.1;font-style:italic}
+  .body{font-size:clamp(16px,1.2vw,19px);line-height:1.4;text-align:left;margin-top:12px}
+  .demo{display:grid;gap:10px;justify-items:start}
+  .demo h3{font:700 clamp(16px,1.25vw,19px)/1.15 var(--grotesk);text-transform:uppercase;letter-spacing:.02em}
+  .demo .btn{--paper:#fff}
+  .card{background:#fff;border:3px solid var(--r);rotate:-4deg;box-shadow:-12px 12px 0 #15130f;width:min(100%,400px);justify-self:end;margin:6px 6px 14px 14px}
+  .card ul{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:10px 10px 8px}
+  .card li{text-align:center;font:400 clamp(17px,1.35vw,21px)/1 var(--brush)}
+  .card :global(.face){background:none;height:76px;margin-bottom:6px}
+  .card :global(.face img){object-fit:contain;object-position:50% 100%!important}
+  .only{background:var(--r);color:#fff;font:400 clamp(44px,4vw,62px)/.9 var(--brush);text-align:center;padding:10px 12px 8px}
+  .only small{font-size:.55em;display:block}
+  .foot{background:#15130f;color:#fff;font:600 13px/1.2 var(--grotesk);text-align:center;padding:7px 8px}
+  @media(max-width:860px){
+    .page{grid-template-columns:minmax(0,1fr)}
+    .page :global(.lady){order:2;width:100%}
+    .say{padding:26px 20px 8px;order:1}
+    h2{font-size:clamp(44px,14.2vw,92px);margin-left:0}
+    h2 span:nth-child(2){margin-left:.1em}h2 span:nth-child(3){margin-left:.5em}h2 span:nth-child(4){margin-left:1em}
+    .card{justify-self:center}
+  }
+</style>

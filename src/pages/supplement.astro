@@ -3,6 +3,7 @@ import '../styles/supp.css';
 import Base from '../layouts/Base.astro';
 import Folio from '../components/Folio.astro';
 import Photo from '../components/Photo.astro';
+import PulpPage from '../components/ads/PulpPage.astro';
 import Comic from '../components/ed/Comic.astro';
 import { banned } from '../data/site';
 
@@ -11,7 +12,7 @@ let seed = 7;
 const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
 const graffiti = ['What if', 'you just', 'said it?'].map((t) => ({ t, drips: Array.from({ length: 5 }, () => ({ x: 6 + rnd() * 86, h: 18 + rnd() * 90, w: 5 + rnd() * 6 })) }));
 
-const inside = [['Fiction', 'S2', 'story'], ['Corrections', 'S3', 'never'], ['Comics', 'S4', 'comics'], ['Stars', 'S5', 'stars'], ['Games', 'S6', 'machine'], ['Kitchen', 'S7', 'recipe'], ['Telegrams', 'S8', 'telegram'], ['Quote', 'S9', 'quote']];
+const inside = [['Fiction', 'S2', 'story'], ['Corrections', 'S3', 'never'], ['Comics', 'S4', 'comics'], ['Stars', 'S5', 'stars'], ['Games', 'S6', 'machine'], ['Kitchen', 'S7', 'recipe'], ['Mail order', 'S7', 'mail-order'], ['Telegrams', 'S8', 'telegram'], ['Quote', 'S9', 'quote']];
 const signs = [
   ['The Homepage', 'cut-clock', "A stranger arrives. You have five seconds. Don't spend them on your history."],
   ['The About Page', 'cut-key', 'You\'ll be tempted to begin with "Founded in". Resist until paragraph two.'],
@@ -176,6 +177,8 @@ import StickerSheet from '../components/ed/StickerSheet.astro';
       </div>
     </div>
   </section>
+
+  <PulpPage page="S7, cont." />
 
   <!-- S8 TELEGRAMS -->
   <section class="stock s-mint sec wire" id="telegram">

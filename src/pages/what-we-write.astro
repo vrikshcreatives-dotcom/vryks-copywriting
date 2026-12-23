@@ -1,4 +1,5 @@
 ---
+import RetroAds from '../components/ads/RetroAds.astro';
 import FiveSeconds from '../components/ed/FiveSeconds.astro';
 import Clearance from '../components/ed/Clearance.astro';
 import '../styles/what.css';
@@ -88,6 +89,8 @@ const inc = (s: string) => s.split(' · ');
   <FiveSeconds />
 
   <Clearance />
+
+  <RetroAds show={['verbs', 'zero', 'forever', 'tag', 'announce', 'space']} />
 
   <section class="stock s-white end"><div class="wrap">
     <h2>Not sure what you need written first?</h2>

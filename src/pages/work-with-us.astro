@@ -1,4 +1,5 @@
 ---
+import RetroAds from '../components/ads/RetroAds.astro';
 import Vacancy from '../components/ed/Vacancy.astro';
 import '../styles/inner.css';
 import Base from '../layouts/Base.astro';
@@ -25,6 +26,8 @@ const models = [
     <h2>Why there's <i>no</i> price list.</h2>
     <p class="drop">A homepage for a new brand and a launch across three markets are different jobs. We'd rather price the job you have than sell you a package you don't need. After the Working Session, you get a written scope and price before anything starts.</p>
   </div></section>
+  <RetroAds show={['price']} />
+
   <Vacancy />
 
   <section class="stock s-beige placard"><div class="wrap"><div class="plate s-black">

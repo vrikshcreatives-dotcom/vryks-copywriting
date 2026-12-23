@@ -1,4 +1,5 @@
 ---
+import RetroAds from '../components/ads/RetroAds.astro';
 import DearDesk from '../components/ed/DearDesk.astro';
 import '../styles/inner.css';
 import Base from '../layouts/Base.astro';
@@ -17,6 +18,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f
     </div>
   </div></section>
   <DearDesk />
+
+  <RetroAds show={['ask']} />
 
   <section class="stock s-white over"><div class="wrap">
     <div class="q" aria-hidden="true"><i>?</i><i>?</i><i>?</i></div>

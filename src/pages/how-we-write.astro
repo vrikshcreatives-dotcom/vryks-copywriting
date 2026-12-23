@@ -1,4 +1,5 @@
 ---
+import RetroAds from '../components/ads/RetroAds.astro';
 import Mistakes from '../components/ed/Mistakes.astro';
 import '../styles/inner.css';
 import Base from '../layouts/Base.astro';
@@ -37,6 +38,8 @@ const checks = ['Every fact sourced, every quote verified', 'None of the 34 bann
   <Puzzle />
 
   <Mistakes />
+
+  <RetroAds show={['plain', 'idea', 'sign']} />
 
   <section class="stock s-lilac sec wont"><div class="wrap">
     <Folio page="D4" desk="Public Notice" />

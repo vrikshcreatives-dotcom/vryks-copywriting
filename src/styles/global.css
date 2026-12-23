@@ -16,6 +16,7 @@
 @font-face{font-family:Script;font-weight:700;src:url(/fonts/script-b.woff2) format("woff2");font-display:swap}
 @font-face{font-family:ComicTitle;src:url(/fonts/comic-title.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Comic;src:url(/fonts/comic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Brush;src:url(/fonts/brush.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Marker;src:url(/fonts/marker.woff2) format("woff2");font-display:swap}
 /* metric-matched stand-in so the banner doesn't jump when its face arrives */
 @font-face{font-family:BannerFallback;src:local("Impact"),local("Arial Narrow Bold");size-adjust:88%;ascent-override:100%;descent-override:25%}
@@ -27,7 +28,7 @@
   --tabloid:Tabloid,Impact,sans-serif;--gothic:Gothic,"Gothic Fallback",Impact,sans-serif;--grotesk:Grotesk,"Helvetica Neue",Helvetica,Arial,sans-serif;
   --goudy:Goudy,"Goudy Old Style","Palatino Linotype",Georgia,serif;--nameplate:Nameplate,"Old English Text MT",serif;--script:Script,"Courier New",monospace;--wood:Wood,Rockwell,serif;--fell:Fell,Georgia,serif;
   --page:min(100vw - 2*var(--edge),1480px);--edge:clamp(16px,3vw,44px);--gap:clamp(16px,2vw,32px);--sec:clamp(56px,8vw,120px);
-  --comic-title:ComicTitle,Impact,sans-serif;--comic:Comic,"Comic Sans MS",sans-serif;--marker:Marker,"Segoe Print",cursive;
+  --comic-title:ComicTitle,Impact,sans-serif;--comic:Comic,"Comic Sans MS",sans-serif;--marker:Marker,"Segoe Print",cursive;--brush:Brush,"Brush Script MT",cursive;
   /* accents: spot colours for comics, cut-outs and the odd mark; never body text */
   --red:#d8352a;--yellow:#f5cd2e;--cyan:#1f9ad6;
   --stop:cubic-bezier(.2,.9,.1,1);--bar:52px;
